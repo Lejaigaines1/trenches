@@ -250,6 +250,30 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:7px 4px;b
 .gcwp{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center;padding:8px 12px;font-size:11px;color:#536471}.gcwp>div{height:8px;border-radius:4px;background:#e5e7eb;overflow:hidden}.gcwp i{display:block;height:100%;transition:width .5s}
 .gcbet{margin:0 12px 6px;padding:8px 10px;border-radius:10px;background:#fff8d6;font-size:13px}
 .gcpbp{list-style:none;margin:0;padding:0 12px 12px;font-size:13px}.gcpbp li{padding:6px 0;border-top:1px solid #eee;display:flex;gap:6px;align-items:center}.gcpbp li i{font-style:normal;color:#8a8f98;font-size:11px;min-width:52px}.gcpbp li.gpts{font-weight:800}.gcpbp .dot{width:8px;height:8px;border-radius:50%;flex:none}
+
+.intro{position:fixed;inset:0;z-index:40;background:#060a1c;display:grid;place-items:center;padding:16px;transition:opacity .4s}.intro.out{opacity:0}
+.ld{text-align:center}.ldlogo{width:132px;height:132px;border-radius:30px;box-shadow:0 10px 0 rgba(0,0,0,.35);animation:ldpop .6s cubic-bezier(.3,1.6,.6,1)}@keyframes ldpop{from{transform:scale(.4);opacity:0}}
+.ldname{font:400 clamp(34px,9vw,52px)/1 "Rubik Mono One",sans-serif;margin-top:22px;letter-spacing:-1px}.ldtag{color:var(--mute);margin-top:8px}
+.ldbar{width:min(280px,70vw);height:8px;border-radius:4px;background:#16204d;margin:28px auto 10px;overflow:hidden}.ldbar i{display:block;height:100%;width:0;background:var(--up);animation:fill 2.4s ease-in-out forwards}.ldtip{font-size:13px;color:var(--mute)}
+.wk{width:min(900px,100%);text-align:center;position:relative}.wksvg{width:100%;height:auto;border-radius:18px;display:block}
+.wkskip{position:absolute;top:10px;right:10px;z-index:2;background:rgba(0,0,0,.5);color:#fff;padding:0 16px;border-radius:999px;font-weight:700}
+.wkcap{margin-top:14px;display:grid;gap:4px}.wkcap b{font:400 clamp(24px,6vw,36px)/1 "Rubik Mono One",sans-serif;color:var(--lem)}.wkcap span{color:var(--mute)}
+.wk .dark{opacity:.65;animation:lightsOn .8s 2.6s forwards}@keyframes lightsOn{to{opacity:0}}
+.wk .sun{opacity:0;animation:sunIn 1.2s 2.8s forwards}@keyframes sunIn{to{opacity:.55}}
+.wk .beep{opacity:0;animation:beep .35s 1.1s 4 alternate}@keyframes beep{to{opacity:1}}
+.wk .lying{animation:hide .3s 3s forwards}@keyframes hide{to{opacity:0}}
+.wk .sitting{opacity:0;transform:translateY(30px);animation:sitUp .5s 3s forwards}@keyframes sitUp{to{opacity:1;transform:none}}
+.wk .sarmL,.wk .sarmR,.wk .shead,.wk .yawn{transform-box:fill-box}
+.wk .sarmL{transform-origin:100% 100%;animation:strL 1s 3.5s 2 alternate ease-in-out}@keyframes strL{to{transform:rotate(-18deg)}}
+.wk .sarmR{transform-origin:0% 100%;animation:strR 1s 3.5s 2 alternate ease-in-out}@keyframes strR{to{transform:rotate(18deg)}}
+.wk .yawn{transform-origin:center;animation:yawn 1.2s 3.5s 1 ease-in-out}@keyframes yawn{50%{transform:scale(1.6,1.8)}}
+.tut{width:min(460px,100%)}.tcard{background:var(--scr);border-radius:24px;padding:20px 22px 22px;box-shadow:0 8px 0 rgba(0,0,0,.35);max-height:88vh;overflow:auto;animation:ldpop .35s ease-out}
+.thead{display:flex;justify-content:space-between;align-items:center}.thead button{color:var(--mute);font-weight:600;padding:0 8px}
+.tart{display:flex;justify-content:center;align-items:center;min-height:150px;margin:8px 0 14px}
+.tcard h2{font-size:clamp(20px,5vw,26px);margin:0 0 8px}.tcard p{margin:0;color:#cfd6ff;line-height:1.5}
+.tdots{display:flex;gap:6px;justify-content:center;margin:18px 0 14px}.tdots i{width:8px;height:8px;border-radius:4px;background:var(--line)}.tdots i.on{width:22px;background:var(--lem)}
+.tbtns{display:flex;justify-content:space-between;gap:10px}.tbtns .go{flex:1}
+.tapps{display:grid;gap:8px;width:100%}.tapp{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;align-items:center;text-align:left}.tico{width:44px;height:44px;border-radius:11px;display:grid;place-items:center}.tapp b{display:block;font-size:14px}.tapp span{font-size:12.5px;color:var(--mute);line-height:1.35}
 .iscr input{background:#fff;color:#0f1419;color-scheme:light}
 .phoneOv{position:fixed;inset:0;background:rgba(5,10,25,.6);display:grid;place-items:center;z-index:15;padding:10px}
 .iph{width:min(360px,94vw);height:min(720px,86vh);background:#111;border-radius:48px;padding:12px;box-shadow:0 0 0 3px #3a3a44,0 20px 50px rgba(0,0,0,.6);position:relative;display:flex}
@@ -285,6 +309,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:7px 4px;b
 <button class="toast" id="toast" data-act="phone"></button>
 <div class="phoneOv" id="phone" hidden data-act="pclose"><div class="iph"><div class="iscr" id="iscr"></div></div></div>
 <div class="sleep" id="sleep" hidden></div>
+<div class="intro" id="intro" hidden></div>
 <div class="ov" id="ov" hidden><div class="dlg" id="dlg"></div></div>
 
 <script>
@@ -831,6 +856,55 @@ function betClick(d){
   return false;
 }
 
+/* ---------- intro: loading, wake-up, tutorial ---------- */
+const APPDESC={chirp:"Tweets from big accounts launch new coins that can pump hard. Premium shows them before the pump.",launch:"Launch your own coin, then shill it. It can't rug, but it can bleed out.",food:"Order food. It refills your energy so your trades stay fast.",loopr:"Funny short videos. Like and comment. Some hype a live coin, which can pump or dump it.",pnl:"A calendar of every day's profit and loss.",arcade:"Mini games that pay real cash: Stop the Clock, Sudoku, Hoops, Penalty Kicks.",bets:"Bet your cash on live games and watch them in fast-motion GameCast.",bank:"Your net worth, cash and all-time high."};
+const TUT=[
+ {t:"Welcome to the trenches",d:"You start with $1,000 in a studio apartment. Each trading day lasts 3 minutes. Make money, upgrade your setup, and work your way up to the penthouse.",art:()=>`<svg viewBox="0 0 240 240" style="width:150px;height:150px;border-radius:34px;box-shadow:0 10px 0 rgba(0,0,0,.3)">${LOGO}</svg>`},
+ {t:"Trade memecoins",d:"Tap a coin in Live coins to see its chart. Buy with a slice of your cash, then sell into the pump. Coins move both ways, and every trade costs 1%.",art:()=>`<svg viewBox="0 0 260 150" style="width:100%;max-width:300px"><rect width="260" height="150" rx="14" fill="#0d1433"/>${[[20,100,30,1],[44,90,26,1],[68,96,14,0],[92,70,30,1],[116,60,20,1],[140,66,10,0],[164,40,32,1],[188,24,24,1],[212,30,12,0]].map(([x,y,h,u])=>`<rect x="${x}" y="${y}" width="14" height="${h}" rx="2" fill="${u?"#19d27a":"#ff4d5e"}"/>`).join("")}<rect x="40" y="116" width="80" height="26" rx="8" fill="#10a965"/><text x="80" y="134" text-anchor="middle" font-size="13" font-weight="800" fill="#fff" font-family="Rubik,sans-serif">BUY</text><rect x="140" y="116" width="80" height="26" rx="8" fill="#e2394b"/><text x="180" y="134" text-anchor="middle" font-size="13" font-weight="800" fill="#fff" font-family="Rubik,sans-serif">SELL</text></svg>`},
+ {t:"Don't hold too long",d:"The longer a coin has been around, the likelier it gets rugged: the price drops about 98% and the coin dies. If the dev wallet starts selling, get out.",art:()=>`<svg viewBox="0 0 260 150" style="width:100%;max-width:300px"><rect width="260" height="150" rx="14" fill="#2a0a10"/><polyline points="20,110 60,90 100,60 140,40 160,46 170,130 240,136" fill="none" stroke="#ff4d5e" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><text x="130" y="96" text-anchor="middle" font-size="26" font-family="Rubik Mono One,sans-serif" fill="#ff4d5e">RUGGED</text></svg>`},
+ {t:"Your phone",below:1,d:"Tap the phone on the desk, or the Phone tab, and he picks it up. Here's what every app does:",art:()=>`<div class="tapps">${appList(0).map(([k,n,c,ic])=>`<div class="tapp"><span class="tico" style="background:${c}"><svg width="30" height="30" viewBox="0 0 40 40">${ic}</svg></span><div><b>${n}</b><span>${APPDESC[k]||""}</span></div></div>`).join("")}</div>`},
+ {t:"Watch your energy",d:"The ⚡ meter drains during the day. Under 25% you're hungry and your trades fill slower. Order food on DashEats, or let him sip coffee.",art:()=>`<div style="display:flex;align-items:center;gap:14px;justify-content:center"><svg width="60" height="54" viewBox="-22 -30 44 36">${FOODART.burger}</svg><div style="width:160px;height:16px;border-radius:8px;background:#16204d;overflow:hidden"><div style="width:22%;height:100%;background:#ff4d5e"></div></div><svg width="60" height="54" viewBox="-22 -30 44 36">${FOODART.pizza}</svg></div><p class="lbl" style="text-align:center;margin:10px 0 0">⚡ 22%: hungry, slow fingers</p>`},
+ {t:"Upgrade your life",d:"Spend profits in the Shop: more monitors, a faster PC, decor, drip, and new homes from a city loft to a mega mansion with an infinity pool.",art:()=>`<svg viewBox="0 0 1000 410" preserveAspectRatio="xMidYMid slice" style="width:100%;max-width:320px;height:140px;border-radius:14px">${uniq(backdrop(HOMES[4]),"_tut")}</svg>`},
+ {t:"End of the day",d:"After 3 minutes he goes to bed and your day's P&L is saved. Your progress saves after every day. Ready? Open the charts.",art:()=>`<svg viewBox="0 0 260 150" style="width:100%;max-width:300px"><rect width="260" height="150" rx="14" fill="#0a1030"/><circle cx="210" cy="36" r="16" fill="#fff4c8"/><rect x="40" y="90" width="180" height="30" rx="6" fill="#e8e0c8"/><rect x="34" y="70" width="12" height="60" rx="3" fill="#3a2a1c"/><ellipse cx="74" cy="86" rx="22" ry="9" fill="#fff"/><path d="M90 84Q100 70 140 72Q190 70 214 82L216 98Q150 104 90 100Z" fill="#4d7bff"/><circle cx="74" cy="78" r="12" fill="#c98b62"/><text x="110" y="56" font-size="18" font-family="Rubik Mono One,sans-serif" fill="#cfd6ff">Z z</text></svg>`}];
+let tutI=0;
+function introLoading(next,first){
+  const el=$("intro");el.hidden=false;el.className="intro";
+  el.innerHTML=`<div class="ld"><svg viewBox="0 0 240 240" class="ldlogo">${LOGO}</svg><div class="ldname">TRENCHES</div><div class="ldtag">From the trenches to the penthouse.</div><div class="ldbar"><i style="animation-duration:${first?2.4:1.3}s"></i></div><div class="ldtip" id="ldTip">Digging the trench…</div></div>`;
+  const tips=["Digging the trench…","Charging the phone…","Brewing coffee…","Checking the charts…"];let k=0;const iv=setInterval(()=>{const t=$("ldTip");if(t)t.textContent=tips[++k%tips.length]},600);
+  setTimeout(()=>{clearInterval(iv);next()},first?2500:1400);
+}
+function introWake(next){
+  const h=home(),el=$("intro");
+  el.innerHTML=`<div class="wk"><button class="wkskip" data-intro="skip">Skip</button><svg viewBox="0 0 1000 520" class="wksvg">
+    <rect width="1000" height="520" fill="${h.w[0]}"/><rect y="400" width="1000" height="120" fill="${h.f}"/>
+    <svg x="640" y="40" width="260" height="190" viewBox="0 0 200 150" preserveAspectRatio="xMidYMid slice">${winSVG(h.win)}</svg><rect x="640" y="40" width="260" height="190" fill="none" stroke="#c9c2ac" stroke-width="7"/>
+    <rect x="80" y="70" width="120" height="48" rx="8" fill="#111"/><text x="140" y="104" text-anchor="middle" font-size="28" font-weight="800" fill="#ff4d5e" font-family="Rubik,sans-serif" id="wkClock">6:59</text>
+    <g class="beep"><text x="140" y="56" text-anchor="middle" font-size="22" font-weight="800" fill="#ffe14d" font-family="Rubik,sans-serif">BEEP BEEP</text></g>
+    <rect x="120" y="330" width="120" height="100" rx="6" fill="#5c3a26"/><g transform="translate(180 322) rotate(-8)"><rect x="-14" y="-6" width="28" height="12" rx="3" fill="#111"/><rect x="-11" y="-4" width="22" height="8" rx="2" fill="#1d9bf0"/></g><path d="M150 320q8-24 30-24q22 0 28 22" stroke="#ffe14d" stroke-width="6" fill="none"/>
+    <rect x="290" y="230" width="34" height="200" rx="8" fill="#3a2a1c"/><rect x="290" y="330" width="500" height="80" rx="10" fill="#e8e0c8"/><rect x="300" y="408" width="20" height="30" fill="#3a2a1c"/><rect x="760" y="408" width="20" height="30" fill="#3a2a1c"/>
+    <ellipse cx="380" cy="318" rx="56" ry="24" fill="#fff"/>
+    <g class="lying"><path d="M400 300Q420 270 520 276Q700 270 780 300L790 350Q600 368 400 356Z" fill="${S.own.drip?"#ff5fa2":"#4d7bff"}"/><g transform="translate(380 290)"><circle r="34" fill="#c98b62"/><path d="M-30-6Q-34-40 2-40Q34-38 32-10Q20-26-4-24Q-22-22-30-6Z" fill="#2b1a12"/><path d="M8 4q8 6 16 0" stroke="#3d2619" stroke-width="3" fill="none" stroke-linecap="round"/></g></g>
+    <g class="sitting"><path d="M440 330Q480 300 560 304Q700 300 780 316L790 356Q600 368 430 358Z" fill="${S.own.drip?"#ff5fa2":"#4d7bff"}"/>
+      <g class="sarmL"><path d="M372 262L330 200" stroke="${S.own.drip?"#ff5fa2":"#ff8a3d"}" stroke-width="22" stroke-linecap="round"/><circle cx="330" cy="196" r="11" fill="#c98b62"/></g><g class="sarmR"><path d="M428 262L470 200" stroke="${S.own.drip?"#ff5fa2":"#ff8a3d"}" stroke-width="22" stroke-linecap="round"/><circle cx="470" cy="196" r="11" fill="#c98b62"/></g>
+      <path d="M356 340V280Q356 250 400 248Q444 250 444 280V340Z" fill="${S.own.drip?"#ff5fa2":"#ff8a3d"}"/>
+      <g class="shead"><circle cx="400" cy="218" r="32" fill="#c98b62"/><path d="M368 214Q366 184 400 182Q434 184 432 214Q420 198 400 198Q380 198 368 214Z" fill="#2b1a12"/><path d="M386 216q6 4 12 0M404 216q6 4 12 0" stroke="#3d2619" stroke-width="3" fill="none" stroke-linecap="round"/><ellipse class="yawn" cx="400" cy="234" rx="6" ry="8" fill="#5a2a1a"/></g></g>
+    <rect class="dark" width="1000" height="520" fill="#020414"/><defs><radialGradient id="sunG"><stop offset="0" stop-color="#ffd27a" stop-opacity=".6"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></radialGradient></defs><ellipse class="sun" cx="770" cy="140" rx="430" ry="340" fill="url(#sunG)"/></svg>
+    <div class="wkcap"><b id="wkT">7:00 AM</b><span>Day ${S.day} · Rise and grind.</span></div></div>`;
+  setTimeout(()=>{const c=$("wkClock");if(c)c.textContent="7:00"},1100);
+  setTimeout(next,5600);
+}
+function introTut(){
+  const s=TUT[tutI],el=$("intro");
+  el.innerHTML=`<div class="tut"><div class="tcard"><div class="thead"><span class="lbl">${tutI+1} of ${TUT.length}</span><button data-intro="skip">Skip</button></div>${s.below?"":`<div class="tart">${s.art()}</div>`}<h2 style="${s.below?"margin-top:8px":""}">${s.t}</h2><p>${s.d}</p>${s.below?`<div class="tart" style="margin:14px 0 0">${s.art()}</div>`:""}
+    <div class="tdots">${TUT.map((_,i)=>`<i class="${i==tutI?"on":""}"></i>`).join("")}</div>
+    <div class="tbtns">${tutI?`<button class="ghost" data-intro="back">Back</button>`:"<span></span>"}<button class="go" data-intro="${tutI==TUT.length-1?"done":"next"}">${tutI==TUT.length-1?"Let's go":"Next"}</button></div></div></div>`;
+  el.querySelector("[data-intro=next],[data-intro=done]")?.focus({preventScroll:true});const c=el.querySelector(".tcard");if(c)c.scrollTop=0;
+}
+function introDone(){S.seenIntro=1;persist();if(R&&!R.over&&R.paused&&$("ov").hidden)R.paused=false;const el=$("intro");el.classList.add("out");setTimeout(()=>{el.hidden=true;el.className="intro";el.innerHTML=""},400)}
+function introStart(first){introLoading(()=>{if(first){tutI=0;introWake(introTut)}else introDone()},first)}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-intro]");if(!b)return;const k=b.dataset.intro;
+  if(k=="skip"||k=="done")introDone();else if(k=="next"){tutI=Math.min(TUT.length-1,tutI+1);introTut()}else if(k=="back"){tutI=Math.max(0,tutI-1);introTut()}});
+
 /* ---------- P&L calendar ---------- */
 let calOff=0;
 const dayDate=d=>{const s=S.start||(()=>{const n=new Date();return[n.getFullYear(),n.getMonth(),n.getDate()-(S.day-1)]})();return new Date(s[0],s[1],s[2]+d-1)};
@@ -1180,6 +1254,14 @@ let toT;function toast(html,tw){const t=$("toast");t.innerHTML=html;t.classList.
 function unlock(k){if(S.ach[k])return;S.ach[k]=Date.now();persist();const a=ACH.find(x=>x[0]==k);toast(`🏆 <b>${a[1]}</b> — ${a[2]}`)}
 
 /* ---------- phone ---------- */
+function appList(unread){return [["chirp","Chirp","#1d9bf0",'<path d="M8 26c10 3 20-3 21-14l3-3-4 1c-2-3-7-3-8 1v2C14 13 10 10 8 8c-1 4 0 7 3 9l-3-1c0 3 2 6 5 6l-3 1c1 2 4 3 6 3-2 2-5 2-8 1z" fill="#fff"/>',unread],
+    ["launch","Launchr","#ff5fa2",'<path d="M20 6c6 4 7 11 4 18h-8c-3-7-2-14 4-18z" fill="#fff"/><path d="M16 24l-4 6M24 24l4 6" stroke="#fff" stroke-width="3"/>',0],
+    ["food","DashEats","#ff3b30",'<path d="M10 16h20l-2 16H12z" fill="#fff"/><path d="M15 16v-3a5 5 0 0 1 10 0v3" stroke="#fff" stroke-width="3" fill="none"/>',R&&R.orders.length],
+    ["loopr","Loopr","#111",'<path d="M15 11l14 9-14 9z" fill="#ff5fa2" transform="translate(-2 0)"/><path d="M15 11l14 9-14 9z" fill="#3dd6ff" transform="translate(1 1)" opacity=".8"/><path d="M15 11l14 9-14 9z" fill="#fff"/>',0],
+    ["pnl","P&amp;L","#ffe14d",'<rect x="8" y="10" width="24" height="22" rx="3" fill="#0b1030"/><rect x="8" y="10" width="24" height="6" fill="#ff4d5e"/><rect x="12" y="20" width="4" height="4" fill="#19d27a"/><rect x="18" y="20" width="4" height="4" fill="#ff4d5e"/><rect x="24" y="20" width="4" height="4" fill="#19d27a"/><rect x="12" y="26" width="4" height="4" fill="#19d27a"/>',0],
+    ["arcade","Arcade","#7b3dff",'<rect x="6" y="13" width="28" height="16" rx="8" fill="#fff"/><path d="M13 18v6M10 21h6" stroke="#7b3dff" stroke-width="2.5"/><circle cx="25" cy="19" r="2" fill="#ff5fa2"/><circle cx="29" cy="23" r="2" fill="#3dd6ff"/>',0],
+    ["bets","LuckyLine","#0a8f4f",'<circle cx="20" cy="20" r="11" fill="#fff"/><path d="M12 14q8 6 16 0M12 26q8-6 16 0M20 9v22" stroke="#0a8f4f" stroke-width="2" fill="none"/>',R&&BET.bets.filter(b=>b.st=="open").length],
+    ["bank","Bank","#19a865",'<path d="M8 15l12-7 12 7zM10 17h4v10h-4zM18 17h4v10h-4zM26 17h4v10h-4zM8 29h24v3H8z" fill="#fff"/>',0]]}
 let opening=false;
 function openPhone(){if(!$("phone").hidden||opening)return;phoneApp=phoneApp||"home";opening=true;Scene.pick(()=>{opening=false;$("phone").hidden=false;renderPhone()})}
 function closePhone(){opening=false;if($("phone").hidden){Scene.lower();return}$("phone").hidden=true;Scene.lower()}
@@ -1189,14 +1271,7 @@ function renderPhone(tick){
   const now=new Date(),tm=now.getHours()%12+(now.getHours()%12?0:12)+":"+String(now.getMinutes()).padStart(2,"0");
   const vis=R?R.tweets.filter(t=>t.at<=R.t):[],unread=R?vis.filter(t=>t.id>R.read).length:0;
   let body="";
-  if(phoneApp=="home")body=`<div class="ihome">${[["chirp","Chirp","#1d9bf0",'<path d="M8 26c10 3 20-3 21-14l3-3-4 1c-2-3-7-3-8 1v2C14 13 10 10 8 8c-1 4 0 7 3 9l-3-1c0 3 2 6 5 6l-3 1c1 2 4 3 6 3-2 2-5 2-8 1z" fill="#fff"/>',unread],
-    ["launch","Launchr","#ff5fa2",'<path d="M20 6c6 4 7 11 4 18h-8c-3-7-2-14 4-18z" fill="#fff"/><path d="M16 24l-4 6M24 24l4 6" stroke="#fff" stroke-width="3"/>',0],
-    ["food","DashEats","#ff3b30",'<path d="M10 16h20l-2 16H12z" fill="#fff"/><path d="M15 16v-3a5 5 0 0 1 10 0v3" stroke="#fff" stroke-width="3" fill="none"/>',R&&R.orders.length],
-    ["loopr","Loopr","#111",'<path d="M15 11l14 9-14 9z" fill="#ff5fa2" transform="translate(-2 0)"/><path d="M15 11l14 9-14 9z" fill="#3dd6ff" transform="translate(1 1)" opacity=".8"/><path d="M15 11l14 9-14 9z" fill="#fff"/>',0],
-    ["pnl","P&amp;L","#ffe14d",'<rect x="8" y="10" width="24" height="22" rx="3" fill="#0b1030"/><rect x="8" y="10" width="24" height="6" fill="#ff4d5e"/><rect x="12" y="20" width="4" height="4" fill="#19d27a"/><rect x="18" y="20" width="4" height="4" fill="#ff4d5e"/><rect x="24" y="20" width="4" height="4" fill="#19d27a"/><rect x="12" y="26" width="4" height="4" fill="#19d27a"/>',0],
-    ["arcade","Arcade","#7b3dff",'<rect x="6" y="13" width="28" height="16" rx="8" fill="#fff"/><path d="M13 18v6M10 21h6" stroke="#7b3dff" stroke-width="2.5"/><circle cx="25" cy="19" r="2" fill="#ff5fa2"/><circle cx="29" cy="23" r="2" fill="#3dd6ff"/>',0],
-    ["bets","LuckyLine","#0a8f4f",'<circle cx="20" cy="20" r="11" fill="#fff"/><path d="M12 14q8 6 16 0M12 26q8-6 16 0M20 9v22" stroke="#0a8f4f" stroke-width="2" fill="none"/>',R&&BET.bets.filter(b=>b.st=="open").length],
-    ["bank","Bank","#19a865",'<path d="M8 15l12-7 12 7zM10 17h4v10h-4zM18 17h4v10h-4zM26 17h4v10h-4zM8 29h24v3H8z" fill="#fff"/>',0]].map(([k,n,c,ic,b])=>`<button class="app" data-app="${k}"><span class="ico" style="background:${c}"><svg width="40" height="40" viewBox="0 0 40 40">${ic}</svg></span>${n}${b?`<span class="badge">${b}</span>`:""}</button>`).join("")}</div>`;
+  if(phoneApp=="home")body=`<div class="ihome">${appList(unread).map(([k,n,c,ic,b])=>`<button class="app" data-app="${k}"><span class="ico" style="background:${c}"><svg width="40" height="40" viewBox="0 0 40 40">${ic}</svg></span>${n}${b?`<span class="badge">${b}</span>`:""}</button>`).join("")}</div>`;
   else{
     const title={chirp:"Chirp",launch:"Launchr",bank:"Bank",food:"DashEats",loopr:"Loopr",pnl:"P&amp;L",arcade:"Arcade",bets:"LuckyLine"}[phoneApp];let inner="";
     if(phoneApp=="chirp"){if(R){R.read=Math.max(R.read,...vis.map(t=>t.id),0)}
@@ -1301,7 +1376,8 @@ document.addEventListener("click",e=>{
     case"reset":return dlg(`<h2>Reset career?</h2><p>Cash, upgrades, achievements and history will be wiped.</p><div class="btns"><button class="go" data-act="resetY">Wipe it</button><button class="ghost" data-act="close">Cancel</button></div>`);
     case"resetY":clearInterval(timer);loopFeed=[];R=null;S=JSON.parse(JSON.stringify(DEF));persist();$("ov").hidden=true;buildRig();return renderAll();
     case"close":$("ov").hidden=true;if(R&&!R.over&&R.paused)R.paused=false;return renderAll();
-    case"settings":if(R&&!R.over)R.paused=true;return dlg(`<h2>Settings</h2><p>Your career saves in this browser: cash, homes, upgrades and achievements.</p><div class="btns"><button class="ghost" data-act="close">Close</button><button class="go" style="background:var(--dn);color:#fff" data-act="reset">Reset career</button></div>`);
+    case"replay":$("ov").hidden=true;if(R&&!R.over)R.paused=true;tutI=0;$("intro").hidden=false;$("intro").className="intro";introTut();return;
+    case"settings":if(R&&!R.over)R.paused=true;return dlg(`<h2>Settings</h2><p>Your career saves in this browser: cash, homes, upgrades and achievements.</p><div class="btns"><button class="ghost" data-act="close">Close</button><button class="ghost" data-act="replay">Replay tutorial</button><button class="go" style="background:var(--dn);color:#fff" data-act="reset">Reset career</button></div>`);
   }
 });
 document.addEventListener("input",e=>{if(e.target.id=="lpName")lp.name=lpClean(e.target.value)});
@@ -1324,7 +1400,7 @@ function draw(){
   if(C.dead){g.fillStyle="rgba(255,77,94,.9)";g.font="400 "+Math.min(44,W/9)+"px 'Rubik Mono One'";g.textAlign="center";g.fillText(C.mine?"DEAD":"RUGGED",(W-72)/2,H/2);g.textAlign="start"}
 }
 const ro=new ResizeObserver(()=>draw());
-buildRig();go("desk");
+buildRig();go("desk");introStart(!S.seenIntro);
 }
 </script>
 </body>
